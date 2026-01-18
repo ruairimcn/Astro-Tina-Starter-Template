@@ -1,0 +1,41 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.production
+.env.local
+.env.*.local
+
+# macOS-specific files
+.DS_Store
+
+# JetBrains
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Tina CMS
+# Generally you want to keep tina/__generated__ in git if you are doing static builds
+# but if you prefer to generate them on the fly, you can ignore them.
+# We'll keep them for the starter to ensure imports work out of the box.
+
+# Testing
+coverage/
+
+# Misc
+.vercel
+.netlify

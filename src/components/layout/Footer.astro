@@ -1,0 +1,101 @@
+---
+import { client } from "tina/__generated__/client";
+
+const response = await client.queries.settings({ relativePath: "site.json" });
+const { siteName, navigation, contact } = response.data.settings;
+
+const currentYear = new Date().getFullYear();
+
+const navItems = navigation || [
+    { label: "Home", link: "/" },
+    { label: "About", link: "/about" },
+    { label: "Services", link: "/services" },
+    { label: "Contact", link: "/contact" },
+];
+
+const socialLinks = [
+    { label: "Twitter", link: "#" },
+    { label: "GitHub", link: "#" },
+    { label: "LinkedIn", link: "#" },
+];
+---
+
+<footer class="bg-gray-50 border-t border-gray-100 pt-12 pb-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <h2 class="text-xl font-bold text-gray-900 mb-4">
+                    {siteName || "Starter Template"}
+                </h2>
+                <p class="text-gray-600 max-w-xs">
+                    Crafting premium web experiences with Astro and Tina CMS.
+                    Highly customizable and performance-optimized.
+                </p>
+                {
+                    contact?.email && (
+                        <p class="text-gray-500 text-sm mt-4">
+                            {contact.email}
+                        </p>
+                    )
+                }
+                {
+                    contact?.phone && (
+                        <p class="text-gray-500 text-sm">{contact.phone}</p>
+                    )
+                }
+            </div>
+
+            <div>
+                <h3
+                    class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4"
+                >
+                    Quick Links
+                </h3>
+                <ul class="space-y-2">
+                    {
+                        navItems.map((item) => (
+                            <li>
+                                <a
+                                    href={item?.link || "#"}
+                                    class="text-gray-600 hover:text-primary-600 transition-colors"
+                                >
+                                    {item?.label}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+
+            <div>
+                <h3
+                    class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4"
+                >
+                    Connect
+                </h3>
+                <div class="flex space-x-6">
+                    {
+                        socialLinks.map((social) => (
+                            <a
+                                href={social.link}
+                                class="text-gray-400 hover:text-primary-600 transition-colors"
+                            >
+                                <span class="sr-only">{social.label}</span>
+                                <span class="text-sm font-medium">
+                                    {social.label}
+                                </span>
+                            </a>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-8 text-center">
+            <p class="text-base text-gray-400">
+                &copy; {currentYear}
+                {" "}{siteName || "Starter Template"}. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>

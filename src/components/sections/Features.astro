@@ -1,0 +1,47 @@
+---
+import Card from "../common/Card.astro";
+
+const features = [
+    {
+        title: "Modern Framework",
+        description:
+            "Built with Astro 4 for lightning-fast performance and an incredible developer experience.",
+    },
+    {
+        title: "Git-Based CMS",
+        description:
+            "Tina CMS provides a visual editing experience while keeping your content in Git.",
+    },
+    {
+        title: "Tailwind Styling",
+        description:
+            "Highly customizable design system built on utility-first Tailwind CSS.",
+    },
+];
+---
+
+<section class="py-24 bg-white" id="features">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                Why Choose Our Template?
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                Everything you need to launch a high-converting brochure website
+                in recorded time.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {
+                features.map((feature) => (
+                    <Card
+                        title={feature.title}
+                        description={feature.description}
+                        class="h-full"
+                    />
+                ))
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,88 @@
+---
+import { client } from "tina/__generated__/client";
+
+const response = await client.queries.settings({ relativePath: "site.json" });
+const { siteName, navigation } = response.data.settings;
+
+const navItems = navigation || [
+    { label: "Home", link: "/" },
+    { label: "About", link: "/about" },
+    { label: "Services", link: "/services" },
+    { label: "Contact", link: "/contact" },
+];
+---
+
+<header
+    class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100"
+>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="/" class="text-2xl font-bold text-primary-600">
+                    {siteName || "Starter Template"}
+                </a>
+            </div>
+
+            <nav class="hidden md:flex space-x-8">
+                {
+                    navItems.map((item) => (
+                        <a
+                            href={item?.link || "#"}
+                            class="text-gray-600 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors"
+                        >
+                            {item?.label}
+                        </a>
+                    ))
+                }
+            </nav>
+
+            <div class="md:hidden flex items-center">
+                <button
+                    type="button"
+                    class="text-gray-600 hover:text-primary-600 focus:outline-none"
+                    id="mobile-menu-button"
+                >
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile menu, show/hide based on menu state. -->
+    <div class="hidden md:hidden" id="mobile-menu">
+        <div
+            class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-b border-gray-100"
+        >
+            {
+                navItems.map((item) => (
+                    <a
+                        href={item?.link || "#"}
+                        class="text-gray-600 hover:text-primary-600 block px-3 py-2 rounded-md text-base font-medium"
+                    >
+                        {item?.label}
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</header>
+
+<script>
+    const button = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
+
+    button?.addEventListener("click", () => {
+        menu?.classList.toggle("hidden");
+    });
+</script>

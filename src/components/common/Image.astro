@@ -1,0 +1,43 @@
+---
+import { Image as AstroImage } from "astro:assets";
+
+interface Props {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    class?: string;
+    [x: string]: any;
+}
+
+const { src, alt, width, height, class: className, ...rest } = Astro.props;
+
+// Basic wrapper around Astro's Image component to handle potential nulls from Tina
+// In a real implementation, you might want more sophisticated handling of local vs remote assets
+---
+
+{
+    src ? (
+        <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            class:list={[className, "max-w-full h-auto"]}
+            {...rest}
+        />
+    ) : (
+        <div
+            class:list={[
+                className,
+                "bg-gray-100 flex items-center justify-center",
+            ]}
+            style={{
+                width: width ? `${width}px` : "100%",
+                height: height ? `${height}px` : "200px",
+            }}
+        >
+            <span class="text-gray-400 italic">No image provided</span>
+        </div>
+    )
+}

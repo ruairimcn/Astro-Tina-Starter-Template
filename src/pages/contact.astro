@@ -1,0 +1,18 @@
+---
+import Layout from "../components/layout/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import ContactSection from "../components/sections/Contact.astro";
+import { client } from "tina/__generated__/client";
+
+const response = await client.queries.page({ relativePath: "contact.md" });
+const { title, hero, description } = response.data.page;
+---
+
+<Layout title={title} description={description || undefined}>
+    <Hero
+        title={hero?.title || "Contact Us"}
+        subtitle={hero?.subtitle || undefined}
+        image={hero?.image || undefined}
+    />
+    <ContactSection />
+</Layout>

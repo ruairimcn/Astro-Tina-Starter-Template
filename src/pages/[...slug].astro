@@ -1,0 +1,52 @@
+---
+import { client } from "tina/__generated__/client";
+import Layout from "../components/layout/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+
+export async function getStaticPaths() {
+    const pagesResponse = await client.queries.pageConnection();
+    return (
+        pagesResponse.data.pageConnection.edges?.map((page) => ({
+            params: {
+                slug: page?.node?._sys.relativePath.replace(/\.md$/, ""),
+            },
+        })) || []
+    );
+}
+
+const { slug } = Astro.params;
+
+const response = await client.queries.page({ relativePath: `${slug}.md` });
+const { title, hero, description, body } = response.data.page;
+
+// Handle potential rich text or plain content
+const content = body;
+---
+
+<Layout title={title} description={description || undefined}>
+    <Hero
+        title={hero?.title || title}
+        subtitle={hero?.subtitle || description || undefined}
+        image={hero?.image || undefined}
+    />
+
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="prose prose-lg max-w-4xl mx-auto text-gray-600">
+                {
+                    /* 
+                    Note: For real Tina Rich Text, you'd use TinaMarkdown from @tinacms/combined
+                    Here we'll display the raw content or a placeholder.
+                */
+                }
+                <div id="page-content">
+                    {
+                        content && typeof content === "string"
+                            ? content
+                            : "Content is managed via Tina CMS."
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</Layout>

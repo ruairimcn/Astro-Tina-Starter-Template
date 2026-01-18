@@ -1,0 +1,43 @@
+fragment PageParts on Page {
+  __typename
+  title
+  description
+  hero {
+    __typename
+    title
+    subtitle
+    image
+    cta {
+      __typename
+      text
+      link
+    }
+  }
+  body
+}
+
+fragment PostParts on Post {
+  __typename
+  title
+  date
+  featuredImage
+  excerpt
+  body
+}
+
+fragment SettingsParts on Settings {
+  __typename
+  siteName
+  logo
+  navigation {
+    __typename
+    label
+    link
+  }
+  contact {
+    __typename
+    email
+    phone
+    address
+  }
+}

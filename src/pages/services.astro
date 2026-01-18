@@ -1,0 +1,54 @@
+---
+import Layout from "../components/layout/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Card from "../components/common/Card.astro";
+import { client } from "tina/__generated__/client";
+
+const response = await client.queries.page({ relativePath: "services.md" });
+const { title, hero, description } = response.data.page;
+
+const services = [
+    {
+        title: "Web Design",
+        description:
+            "Modern, responsive, and user-friendly designs tailored to your brand.",
+        image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=80&w=2069&ixlib=rb-4.0.3",
+    },
+    {
+        title: "Development",
+        description:
+            "High-performance websites and applications built with the latest technologies.",
+        image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=2072&ixlib=rb-4.0.3",
+    },
+    {
+        title: "SEO Optimization",
+        description:
+            "Improve your search engine rankings and drive organic traffic to your site.",
+        image: "https://images.unsplash.com/photo-1432888622747-4eb9a8f2c1d8?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3",
+    },
+];
+---
+
+<Layout title={title} description={description || undefined}>
+    <Hero
+        title={hero?.title || "Our Services"}
+        subtitle={hero?.subtitle || undefined}
+        image={hero?.image || undefined}
+    />
+
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {
+                    services.map((service) => (
+                        <Card
+                            title={service.title}
+                            description={service.description}
+                            image={service.image}
+                        />
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</Layout>

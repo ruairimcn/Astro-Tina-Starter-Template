@@ -1,0 +1,74 @@
+---
+interface Props {
+    title: string;
+    content: string;
+    image?: string;
+    reverse?: boolean;
+}
+
+const {
+    title = "About Our Template",
+    content = "We built this starter kit to help freelancers and agencies deliver high-quality brochure websites without the overhead of heavy CMS platforms.",
+    image = "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=2072&ixlib=rb-4.0.3",
+    reverse = false,
+} = Astro.props;
+---
+
+<section class="py-24 bg-gray-50 overflow-hidden">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+            class:list={[
+                "lg:flex lg:items-center lg:gap-16",
+                reverse ? "lg:flex-row-reverse" : "",
+            ]}
+        >
+            <div class="lg:w-1/2 mb-12 lg:mb-0">
+                <h2
+                    class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-6"
+                >
+                    {title}
+                </h2>
+                <div class="prose prose-lg text-gray-500 leading-relaxed">
+                    {content}
+                </div>
+            </div>
+            <div class="lg:w-1/2">
+                <div class="relative">
+                    <div
+                        class="absolute -inset-4 bg-primary-100 rounded-3xl transform rotate-3 -z-10"
+                    >
+                    </div>
+                    <div
+                        class="relative rounded-2xl overflow-hidden shadow-2xl"
+                    >
+                        {
+                            image ? (
+                                <img
+                                    src={image}
+                                    alt={title}
+                                    class="w-full h-full object-cover"
+                                />
+                            ) : (
+                                <div class="w-full aspect-[4/5] bg-gray-200 flex items-center justify-center">
+                                    <svg
+                                        class="h-16 w-16 text-gray-400"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                        />
+                                    </svg>
+                                </div>
+                            )
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
